@@ -1,5 +1,5 @@
-FROM python:3.12-alpine AS builder
-COPY --from=ghcr.io/astral-sh/uv:0.13.7 /uv /uvx /bin/
+FROM python:3.13-alpine AS builder
+COPY --from=ghcr.io/astral-sh/uv:0.13.12 /uv /uvx /bin/
 
 WORKDIR /app
 
@@ -15,9 +15,9 @@ RUN --mount=type=cache,target=/root/.cache/uv \
         --no-dev
 
 #---
-FROM python:3.12-alpine AS base
+FROM python:3.13-alpine AS base
 
-RUN apk --update add openjdk8-jre-base
+RUN apk add --no-cache openjdk17-jre-headless
 
 COPY --from=builder /app/.venv /app/.venv
 
@@ -29,7 +29,8 @@ CMD ["gunicorn", "--bind", "0.0.0.0:80", "--workers", "5", "--timeout", "600", "
 
 #---
 FROM base AS snapshot
-COPY --from=ghcr.io/astral-sh/uv:0.13.7 /uv /bin/
+
+COPY --from=ghcr.io/astral-sh/uv:0.13.12 /uv /bin/
 
 RUN --mount=type=bind,from=pyxform,target=/tmp/pyxform \
     uv pip install \
