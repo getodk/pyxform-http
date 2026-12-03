@@ -3,7 +3,7 @@ pyxform-http is a Flask-based web service that uses pyxform to convert a XLSForm
 
 # Install requirements
 * Python 3
-* Java 8
+* Java 17
 
 # Run locally
 ```
@@ -13,7 +13,7 @@ FLASK_APP=app/main.py:app FLASK_DEBUG=1 flask run --port=5001
 
 # Run in Docker
 ```
-docker build --target runtime --tag pyxform-http .
+docker build --progress=plain --tag pyxform-http .
 docker run --detach --publish 127.0.0.1:5001:80 pyxform-http
 ```
 
